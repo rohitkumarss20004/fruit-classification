@@ -14,9 +14,9 @@ FRUIT_CLASSES = [
     "Grape",
 ]
 
-st.set_page_config(page_title="Fruit Classifier", page_icon="🍎")
+st.set_page_config(page_title="Fruit Detector", page_icon="🍎")
 st.title("🍎 Fruit Detection & Classification")
-st.write("Upload a fruit image to detect and display the best matching fruit.")
+st.write("Upload a fruit image to detect and classify it.")
 
 
 @st.cache_resource
@@ -31,7 +31,10 @@ try:
         expected_shape = expected_shape[0]
     target_size = (
         (int(expected_shape[1]), int(expected_shape[2]))
-        if expected_shape and len(expected_shape) >= 3 and expected_shape[1] and expected_shape[2]
+        if expected_shape
+        and len(expected_shape) >= 3
+        and expected_shape[1]
+        and expected_shape[2]
         else (224, 224)
     )
 except Exception as exc:
