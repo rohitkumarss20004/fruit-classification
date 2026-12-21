@@ -1,7 +1,4 @@
-torchsummary
-torch
-torchvision
-scikit-learn
-opencv-python
-tqdm
-gdown
+streamlit
+tensorflow
+pillow
+numpy
